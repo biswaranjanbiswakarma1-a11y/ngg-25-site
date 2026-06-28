@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOSTALGIA GAMING — NGG-25 · Valorant Creator</title>
+  <meta name="description" content="NOSTALGIA GAMING (NGG-25) — Radiant Valorant content creator. Clutch plays, ranked grind, agent guides, live streams and official merch." />
+  <meta name="theme-color" content="#ff4655" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/favicon.svg" />
+  <!-- Social share (Open Graph + Twitter) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NOSTALGIA GAMING — NGG-25 · Valorant Creator" />
+  <meta property="og:description" content="Clutch plays, ranked grind & agent guides. Climbing to Radiant." />
+  <meta property="og:image" content="assets/og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NOSTALGIA GAMING — NGG-25" />
+  <meta name="twitter:description" content="Radiant Valorant content creator. Watch the latest drops." />
+  <meta name="twitter:image" content="assets/og-image.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom crosshair cursor -->
+  <div class="crosshair" id="crosshair"></div>
+
+  <!-- Loading screen -->
+  <div class="loader" id="loader">
+    <div class="loader__text" data-text="NOSTALGIA GAMING">NOSTALGIA GAMING</div>
+    <div class="loader__bar"><span></span></div>
+    <div class="loader__sig">// NGG-25</div>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="logo">
+        <span class="logo__dot"></span>NOSTALGIA<span class="logo__tag">GAMING · NGG-25</span>
+      </a>
+      <nav class="nav__links">
+        <a href="#home">Home</a>
+        <a href="#videos">Videos</a>
+        <a href="#stream">Stream</a>
+        <a href="#agents">Mains</a>
+        <a href="#merch">Merch</a>
+        <a href="#about">About</a>
+      </nav>
+      <a href="#stream" class="btn btn--live">
+        <span class="pulse"></span> WATCH LIVE
+      </a>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+        🛒<span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#videos">Videos</a>
+    <a href="#stream">Stream</a>
+    <a href="#agents">Mains</a>
+    <a href="#merch">Merch</a>
+    <a href="#about">About</a>
+    <a href="#stream" class="btn btn--primary">WATCH LIVE</a>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-drawer__head">
+      <h3>YOUR CART</h3>
+      <button class="cart-drawer__close" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-drawer__items" id="cartItems">
+      <p class="cart-drawer__empty">Your cart is empty. Go rep the squad! 🛒</p>
+    </div>
+    <div class="cart-drawer__foot">
+      <div class="cart-drawer__total"><span>TOTAL</span><span id="cartTotal">$0</span></div>
+      <button class="btn btn--primary" id="cartCheckout">CHECKOUT</button>
+    </div>
+  </aside>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <!-- Video background: drop your clip at assets/hero.mp4 to enable -->
+    <video class="hero__video" autoplay muted loop playsinline poster="">
+      <source src="assets/hero.mp4" type="video/mp4" />
+    </video>
+    <!-- Animated fallback background (shows when no video) -->
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hero__scanlines" aria-hidden="true"></div>
+    <div class="hero__particles" id="particles" aria-hidden="true"></div>
+
+    <div class="container hero__inner">
+      <p class="hero__eyebrow">// RADIANT • CONTENT CREATOR • EU SERVER</p>
+      <h1 class="glitch" data-text="NOSTALGIA">NOSTALGIA</h1>
+      <p class="hero__brand2">GAMING <span>// NGG-25</span></p>
+      <p class="hero__sub">
+        Clutch plays, ranked grind & agent guides. Climbing to Radiant —
+        one headshot at a time.
+      </p>
+      <div class="hero__actions">
+        <a href="#videos" class="btn btn--primary">▶ LATEST VIDEOS</a>
+        <a href="#stream" class="btn btn--ghost">JOIN THE STREAM</a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="stat"><span class="stat__num" data-target="248">0</span><small>K Subscribers</small></div>
+        <div class="stat"><span class="stat__num" data-target="1240">0</span><small>Videos</small></div>
+        <div class="stat"><span class="stat__num" data-target="58">0</span><small>M Total Views</small></div>
+        <div class="stat"><span class="stat__num" data-target="412">0</span><small>Avg Combat Score</small></div>
+      </div>
+    </div>
+    <div class="hero__scroll">SCROLL ▼</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee__track">
+      <span>SPIKE PLANTED</span><span>✦</span><span>ACE</span><span>✦</span>
+      <span>CLUTCH OR KICK</span><span>✦</span><span>FIRST BLOOD</span><span>✦</span>
+      <span>RADIANT GRIND</span><span>✦</span><span>SPIKE PLANTED</span><span>✦</span>
+      <span>ACE</span><span>✦</span><span>CLUTCH OR KICK</span><span>✦</span>
+      <span>FIRST BLOOD</span><span>✦</span><span>RADIANT GRIND</span><span>✦</span>
+    </div>
+  </div>
+
+  <!-- VIDEOS -->
+  <section class="section" id="videos">
+    <div class="container">
+      <div class="head reveal">
+        <p class="head__eyebrow">// WATCH</p>
+        <h2 class="head__title">LATEST <span>DROPS</span></h2>
+      </div>
+      <div class="videos">
+        <!-- Featured: opens the channel. To embed a single video inline,
+             swap this anchor for an <iframe src="https://www.youtube.com/embed/VIDEO_ID">. -->
+        <a class="video video--main reveal" href="https://www.youtube.com/@ngg-25" target="_blank" rel="noopener">
+          <div class="video__frame video__frame--poster" style="--g:#ff4655">
+            <span class="video__tag">▶ YOUTUBE · @ngg-25</span>
+            <span class="video__bigplay">▶</span>
+          </div>
+          <h3>RADIANT RANKED — Full Comeback (EP. 42)</h3>
+          <p>From 3-9 down to the win. Watch the latest drops on YouTube.</p>
+        </a>
+
+        <div class="videos__side">
+          <a class="vcard reveal" href="https://www.youtube.com/@ngg-25" target="_blank" rel="noopener">
+            <div class="vcard__thumb" style="--g:#ff4655">
+              <span class="vcard__play">▶</span><span class="vcard__dur">12:04</span>
+            </div>
+            <div class="vcard__meta"><h4>1v5 ACE Clutch Compilation</h4><small>248K views</small></div>
+          </a>
+          <a class="vcard reveal" href="https://www.youtube.com/@ngg-25" target="_blank" rel="noopener">
+            <div class="vcard__thumb" style="--g:#19e6c2">
+              <span class="vcard__play">▶</span><span class="vcard__dur">08:51</span>
+            </div>
+            <div class="vcard__meta"><h4>Reyes Lineups Every Map</h4><small>134K views</small></div>
+          </a>
+          <a class="vcard reveal" href="https://www.youtube.com/@ngg-25" target="_blank" rel="noopener">
+            <div class="vcard__thumb" style="--g:#ffd166">
+              <span class="vcard__play">▶</span><span class="vcard__dur">15:32</span>
+            </div>
+            <div class="vcard__meta"><h4>Radiant Aim Routine 2026</h4><small>402K views</small></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STREAM -->
+  <section class="section section--stream" id="stream">
+    <div class="container stream">
+      <div class="stream__copy reveal">
+        <p class="head__eyebrow">// LIVE</p>
+        <h2 class="head__title">CATCH THE <span>STREAM</span></h2>
+        <p class="stream__text">
+          Live almost every night. Ranked grind, viewer games & subathons.
+          Drop a follow so you never miss a clutch.
+        </p>
+        <ul class="schedule">
+          <li><span>MON–FRI</span> 19:00 – 01:00 CET</li>
+          <li><span>WEEKENDS</span> 16:00 – LATE</li>
+          <li><span>SUNDAY</span> Viewer Games 🎮</li>
+        </ul>
+        <a href="#" class="btn btn--primary">FOLLOW ON TWITCH</a>
+      </div>
+      <div class="stream__embed reveal">
+        <!-- Replace CHANNEL with your Twitch channel + your domain in &parent= -->
+        <div class="video__frame">
+          <iframe
+            src="https://player.twitch.tv/?channel=valorant&parent=localhost&muted=true"
+            title="Twitch stream"
+            allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENTS / MAINS -->
+  <section class="section" id="agents">
+    <div class="container">
+      <div class="head reveal">
+        <p class="head__eyebrow">// AGENT POOL</p>
+        <h2 class="head__title">MY <span>MAINS</span></h2>
+      </div>
+      <div class="agents">
+        <article class="agent reveal" style="--c:#19e6c2" data-wm="🌪️">
+          <div class="agent__glow"></div>
+          <div class="agent__role">DUELIST</div>
+          <h3>JETT</h3>
+          <div class="agent__bar"><span style="width:94%"></span></div>
+          <small>94% Win impact</small>
+        </article>
+        <article class="agent reveal" style="--c:#ff4655" data-wm="👁️">
+          <div class="agent__glow"></div>
+          <div class="agent__role">DUELIST</div>
+          <h3>REYNA</h3>
+          <div class="agent__bar"><span style="width:88%"></span></div>
+          <small>88% Win impact</small>
+        </article>
+        <article class="agent reveal" style="--c:#ffd166" data-wm="🏹">
+          <div class="agent__glow"></div>
+          <div class="agent__role">INITIATOR</div>
+          <h3>SOVA</h3>
+          <div class="agent__bar"><span style="width:81%"></span></div>
+          <small>81% Win impact</small>
+        </article>
+        <article class="agent reveal" style="--c:#7a5cff" data-wm="👻">
+          <div class="agent__glow"></div>
+          <div class="agent__role">CONTROLLER</div>
+          <h3>OMEN</h3>
+          <div class="agent__bar"><span style="width:76%"></span></div>
+          <small>76% Win impact</small>
+        </article>
+      </div>
+
+      <div class="maps reveal">
+        <span class="maps__label">// BATTLE-TESTED ON</span>
+        <div class="maps__list">
+          <span>ASCENT</span><span>HAVEN</span><span>BIND</span><span>SPLIT</span>
+          <span>LOTUS</span><span>SUNSET</span><span>ABYSS</span><span>BREEZE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section section--about" id="about">
+    <div class="container about">
+      <div class="about__art reveal" aria-hidden="true">
+        <div class="about__ring"></div>
+        <div class="about__rank">RADIANT</div>
+      </div>
+      <div class="about__copy reveal">
+        <p class="head__eyebrow">// PLAYER CARD</p>
+        <h2 class="head__title">WHO IS <span>NOSTALGIA GAMING</span>?</h2>
+        <p>
+          Full-time Valorant creator and peak Radiant duelist. I make
+          high-energy ranked content, in-depth agent guides, and aim tutorials
+          that actually help you climb. Joined the grind in 2020 — never looked back.
+        </p>
+        <div class="about__tags">
+          <span>#Radiant</span><span>#JettMain</span><span>#EU</span>
+          <span>#Coaching</span><span>#Aim</span>
+        </div>
+        <a href="#contact" class="btn btn--primary">BUSINESS ENQUIRIES</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MERCH -->
+  <section class="section section--merch" id="merch">
+    <div class="container">
+      <div class="head reveal">
+        <p class="head__eyebrow">// STORE</p>
+        <h2 class="head__title">REP THE <span>SQUAD</span></h2>
+      </div>
+      <div class="merch">
+        <article class="product reveal">
+          <div class="product__img" style="--g:#ff4655">
+            <span class="product__badge">NEW</span>
+            <span class="product__art">👕</span>
+          </div>
+          <div class="product__body">
+            <h3>NGG-25 Glitch Tee</h3>
+            <div class="product__row"><span class="product__price">$29</span><button class="btn btn--primary product__btn" data-name="NGG-25 Glitch Tee" data-price="29">ADD TO CART</button></div>
+          </div>
+        </article>
+        <article class="product reveal">
+          <div class="product__img" style="--g:#0fdbbd">
+            <span class="product__art">🧥</span>
+          </div>
+          <div class="product__body">
+            <h3>Radiant Grind Hoodie</h3>
+            <div class="product__row"><span class="product__price">$54</span><button class="btn btn--primary product__btn" data-name="Radiant Grind Hoodie" data-price="54">ADD TO CART</button></div>
+          </div>
+        </article>
+        <article class="product reveal">
+          <div class="product__img" style="--g:#ffb648">
+            <span class="product__badge">HOT</span>
+            <span class="product__art">🧢</span>
+          </div>
+          <div class="product__body">
+            <h3>Crosshair Snapback</h3>
+            <div class="product__row"><span class="product__price">$24</span><button class="btn btn--primary product__btn" data-name="Crosshair Snapback" data-price="24">ADD TO CART</button></div>
+          </div>
+        </article>
+        <article class="product reveal">
+          <div class="product__img" style="--g:#7a5cff">
+            <span class="product__art">🖱️</span>
+          </div>
+          <div class="product__body">
+            <h3>Pro Gaming Mousepad XL</h3>
+            <div class="product__row"><span class="product__price">$34</span><button class="btn btn--primary product__btn" data-name="Pro Gaming Mousepad XL" data-price="34">ADD TO CART</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPONSORS -->
+  <section class="sponsors">
+    <div class="container sponsors__inner">
+      <span>POWERED BY</span>
+      <div class="sponsors__logos">
+        <em>HYPERX</em><em>RAZER</em><em>RED BULL</em><em>LOGITECH G</em><em>SECRETLAB</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / CONTACT -->
+  <footer class="footer" id="contact">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#home" class="logo"><span class="logo__dot"></span>NOSTALGIA<span class="logo__tag">GAMING · NGG-25</span></a>
+        <p>Clutch plays & ranked grind. Subscribe for the climb to Radiant. <strong>// NGG-25</strong></p>
+      </div>
+      <div class="footer__socials">
+        <a href="https://www.youtube.com/@ngg-25" target="_blank" rel="noopener">YouTube</a><a href="#">Twitch</a><a href="#">X / Twitter</a>
+        <a href="#">Instagram</a><a href="#">Discord</a><a href="#">TikTok</a>
+      </div>
+      <p class="footer__copy">© 2026 NOSTALGIA GAMING · NGG-25. Not affiliated with Riot Games.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

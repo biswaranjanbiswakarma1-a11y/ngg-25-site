@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#0e1b27"/>
+      <stop offset="0.55" stop-color="#0a131c"/>
+      <stop offset="1" stop-color="#060b11"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4655"/>
+      <stop offset="1" stop-color="#7a1620"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#19e6c2"/>
+      <stop offset="1" stop-color="#0a5a4d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.32" r="0.5">
+      <stop offset="0" stop-color="#ff4655" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ff4655" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#19e6c2" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <!-- base -->
+  <rect width="1440" height="900" fill="url(#sky)"/>
+  <rect width="1440" height="900" fill="url(#dots)"/>
+  <rect width="1440" height="900" fill="url(#glow)"/>
+
+  <!-- angular shards -->
+  <polygon points="0,0 520,0 300,900 0,900" fill="url(#teal)" opacity="0.06"/>
+  <polygon points="1440,0 1440,640 980,900 1180,0" fill="url(#red)" opacity="0.10"/>
+  <polygon points="760,0 980,0 720,900 520,900" fill="#ffffff" opacity="0.02"/>
+
+  <!-- diagonal accent strokes -->
+  <g stroke="#ff4655" stroke-width="3" opacity="0.5">
+    <line x1="1040" y1="120" x2="1320" y2="120"/>
+    <line x1="1080" y1="150" x2="1260" y2="150"/>
+  </g>
+  <g stroke="#19e6c2" stroke-width="2" opacity="0.35">
+    <line x1="120" y1="760" x2="420" y2="760"/>
+    <line x1="120" y1="790" x2="320" y2="790"/>
+  </g>
+
+  <!-- faint crosshair target, right side -->
+  <g transform="translate(1080 360)" stroke="#19e6c2" fill="none" opacity="0.22">
+    <circle r="150" stroke-width="2"/>
+    <circle r="92" stroke-width="2" stroke-dasharray="10 14"/>
+    <line x1="-200" y1="0" x2="200" y2="0" stroke-width="1.5"/>
+    <line x1="0" y1="-200" x2="0" y2="200" stroke-width="1.5"/>
+  </g>
+
+  <!-- big faded diamond emblem -->
+  <rect x="980" y="540" width="220" height="220" transform="rotate(45 1090 650)" fill="none" stroke="#ff4655" stroke-width="3" opacity="0.18"/>
+</svg>
